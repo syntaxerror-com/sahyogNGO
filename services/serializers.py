@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from core.scoping import check_site
+
 from .models import ServiceLog
 
 
@@ -22,3 +24,7 @@ class ServiceLogSerializer(serializers.ModelSerializer):
         profile = getattr(request.user, "profile", None)
         validated_data["worker"] = profile
         return super().create(validated_data)
+
+    def validate_client(self, value):
+        check_site(self.context["request"], value.site_id)
+        return value
