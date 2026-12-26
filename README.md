@@ -136,10 +136,10 @@ python manage.py runserver
 API root: `http://127.0.0.1:8000/api/`
 Django admin: `http://127.0.0.1:8000/admin/`
 
-> Note: this was built and tested against **Django 5.1 LTS**, not the
+> Note: this was built and tested against **Django 5.2 LTS**, not the
 > newest Django release — Django 6.x requires MySQL 8.4+, and 8.0.x
 > (what most package managers currently ship) is still extremely common
-> in production, so 5.1 + MySQL 8.0 is the more realistic pairing.
+> in production, so 5.2 + MySQL 8 is the more realistic pairing.
 
 ### Demo accounts (from `seed_demo_data`)
 | username | password | role | site |

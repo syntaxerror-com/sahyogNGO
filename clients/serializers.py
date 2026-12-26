@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from core.scoping import check_site
+
 from .models import Client
 
 
@@ -13,3 +15,7 @@ class ClientSerializer(serializers.ModelSerializer):
             "enrollment_date", "art_registered", "is_active", "notes",
         ]
         read_only_fields = ["enrollment_date"]
+
+    def validate_site(self, value):
+        check_site(self.context["request"], value.id)
+        return value
